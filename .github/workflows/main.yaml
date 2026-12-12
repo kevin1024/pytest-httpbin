@@ -15,6 +15,18 @@ jobs:
       matrix:
         python-version: [3.8, 3.9, '3.10', 3.11, 3.12, 3.13, 3.14, pypy-3.11]
         os: [macos-latest, ubuntu-latest, windows-latest]
+        # ubuntu-latest is Ubuntu 26.04, and actions/python-versions has no
+        # Python 3.8 or 3.9 build for it
+        exclude:
+          - python-version: 3.8
+            os: ubuntu-latest
+          - python-version: 3.9
+            os: ubuntu-latest
+        include:
+          - python-version: 3.8
+            os: ubuntu-24.04
+          - python-version: 3.9
+            os: ubuntu-24.04
 
     steps:
       - name: Checkout
